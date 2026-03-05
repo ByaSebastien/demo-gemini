@@ -1,0 +1,33 @@
+.nav-link {
+    @apply px-3 py-2 rounded-md text-sm font-medium text-gray-600 relative;
+    transition: color 0.2s ease-in-out;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 50%;
+    background-color: #4f46e5;
+    /* indigo-600 */
+    transition: width 0.3s ease-in-out, left 0.3s ease-in-out;
+}
+
+.nav-link:hover {
+    color: #312e81;
+    /* indigo-900 */
+}
+
+.nav-link:hover::after,
+.nav-link.active-link::after {
+    width: 100%;
+    left: 0;
+}
+
+.nav-link.active-link {
+    color: #4f46e5;
+    /* indigo-600 */
+    font-weight: 600;
+}

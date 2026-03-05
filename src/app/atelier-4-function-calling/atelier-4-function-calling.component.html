@@ -1,0 +1,49 @@
+<div class="container mx-auto p-8">
+    <h1 class="text-4xl font-bold mb-8 text-center text-gray-800">Atelier 4: Appels de Fonctions (Function Calling)</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Chat Area -->
+        <div class="flex flex-col h-[70vh]">
+            <div class="flex-1 overflow-y-auto bg-white rounded-t-lg shadow-inner p-4">
+                @for (message of messages(); track $index) {
+                @if (message.role) {
+                <div class="mb-4" [ngClass]="{'text-right': message.role === 'user'}">
+                    <div class="inline-block p-3 rounded-lg"
+                        [ngClass]="{'bg-indigo-500 text-white': message.role === 'user', 'bg-gray-200 text-gray-800': message.role === 'model'}">
+                        {{ message.parts[0].text }}
+                    </div>
+                </div>
+                }
+                }
+            </div>
+            <div class="bg-white p-4 rounded-b-lg border-t border-gray-200">
+                <div class="flex">
+                    <input type="text" [(ngModel)]="userInput" (keyup.enter)="sendMessage()"
+                        class="flex-1 p-3 border border-gray-300 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        placeholder="Ex: 'Vérifie le stock des chaises ergonomiques'">
+                    <button (click)="sendMessage()"
+                        class="bg-indigo-600 text-white px-6 py-3 rounded-r-lg hover:bg-indigo-700 focus:outline-none">Envoyer</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Logs -->
+        <div class="bg-gray-800 text-white p-6 rounded-lg shadow-md h-[70vh] overflow-y-auto font-mono">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-300 border-b border-gray-600 pb-2">Logs Système</h2>
+            @for (log of systemLogs(); track $index) {
+            <div class="mb-3">
+                <span class="font-bold" [ngClass]="{
+            'text-cyan-400': log.type === 'api-call',
+            'text-green-400': log.type === 'api-response',
+            'text-yellow-400': log.type === 'function-call',
+            'text-purple-400': log.type === 'function-response',
+            'text-gray-400': log.type === 'info'
+          }">[{{ log.type }}]</span>
+                <span class="ml-2 text-gray-300">{{ log.message }}</span>
+                @if (log.data) {
+                <pre class="bg-gray-900 p-2 mt-1 rounded-md text-sm overflow-x-auto">{{ log.data | json }}</pre>
+                }
+            </div>
+            }
+        </div>
+    </div>
+</div>

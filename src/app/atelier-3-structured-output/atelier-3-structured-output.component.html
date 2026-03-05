@@ -1,0 +1,22 @@
+<div class="container mx-auto p-8">
+    <h1 class="text-4xl font-bold mb-8 text-center text-gray-800">Atelier 3: Extraction de Données Structurées</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Input Area -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Email Brut</h2>
+            <textarea [(ngModel)]="emailInput" rows="15"
+                class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                placeholder="Collez un email de support ici..."></textarea>
+            <button (click)="extractTicket()"
+                class="mt-4 w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                Extraire les Informations
+            </button>
+        </div>
+
+        <!-- Output Ticket -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Ticket Extrait</h2>
+            <app-ticket [ticket]="extractedTicket()"></app-ticket>
+        </div>
+    </div>
+</div>

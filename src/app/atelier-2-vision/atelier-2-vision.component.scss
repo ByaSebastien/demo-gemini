@@ -1,0 +1,15 @@
+.prose table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.prose th,
+.prose td {
+    border: 1px solid #e5e7eb;
+    padding: 8px 12px;
+}
+
+.prose th {
+    background-color: #f3f4f6;
+    font-weight: 600;
+}

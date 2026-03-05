@@ -1,0 +1,45 @@
+<div class="container mx-auto p-8">
+    <h1 class="text-4xl font-bold mb-8 text-center text-gray-800">Atelier 2: Analyse Multimodale (Vision)</h1>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Dropzone and File Preview -->
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Importer un Fichier</h2>
+            <div class="border-4 border-dashed rounded-lg p-8 text-center cursor-pointer"
+                [ngClass]="{'border-indigo-500 bg-indigo-50': isDragging(), 'border-gray-300 hover:border-gray-400': !isDragging()}"
+                (dragover)="onDragOver($event)" (dragleave)="onDragLeave($event)" (drop)="onDrop($event)"
+                (click)="fileInput.click()">
+                <p class="text-gray-500">Glissez-déposez un fichier ici ou cliquez pour sélectionner</p>
+                <input type="file" #fileInput (change)="onFileSelected($event)" class="hidden"
+                    accept="image/*,application/pdf">
+            </div>
+
+            @if (file()) {
+            <div class="mt-6">
+                <h3 class="text-xl font-semibold mb-2 text-gray-700">Fichier sélectionné :</h3>
+                <div class="flex items-center bg-gray-100 p-3 rounded-md">
+                    @if (filePreview()) {
+                    <img [src]="filePreview()" alt="Aperçu" class="w-16 h-16 object-cover rounded-md mr-4">
+                    }
+                    <span class="font-medium text-gray-800">{{ file()?.name }}</span>
+                </div>
+                <button (click)="analyzeFile()"
+                    class="mt-4 w-full bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    Analyser le Fichier
+                </button>
+            </div>
+            }
+        </div>
+
+        <!-- Analysis Result -->
+        <div class="bg-gray-50 p-6 rounded-lg shadow-md">
+            <h2 class="text-2xl font-semibold mb-4 text-gray-700">Résultat de l'Analyse</h2>
+            <div class="prose max-w-none bg-white p-4 rounded-md shadow-inner min-h-[200px]">
+                @if (analysisResult()) {
+                <div [innerHTML]="analysisResult()"></div>
+                } @else {
+                <p class="text-gray-500">Le résultat de l'analyse apparaîtra ici.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
