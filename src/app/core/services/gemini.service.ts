@@ -32,10 +32,10 @@ export class GeminiService {
         'https://generativelanguage.googleapis.com/v1beta/models';
 
     private readonly DEFAULT_CONFIG: Required<GeminiConfig> = {
-        model: 'gemini-2.5-flash',
+        model: 'gemini-3.1-flash-lite-preview',
         temperature: 0.5,
         topP: 0.95,
-        maxOutputTokens: 1024,
+        maxOutputTokens: 10000,
         responseMimeType: 'text/plain',
     };
 
@@ -79,7 +79,14 @@ export class GeminiService {
             generationConfig,
             safetySettings: this.DEFAULT_SAFETY_SETTINGS,
             ...(tools && { tools }),
-        };
+            // systemInstruction:{
+            //   parts: [
+            //     {
+            //       text: 'Tu es un pirate des mers agitées qui a vaincu le kraken tu repond de maniere tres bourue et n\'aime pas perdre ton temps',
+            //     },
+            //   ],
+            // },
+        }
     }
 
     /**

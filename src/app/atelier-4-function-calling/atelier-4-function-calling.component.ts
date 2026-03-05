@@ -57,7 +57,67 @@ export class Atelier4FunctionCallingComponent {
                         },
                         required: ['productName']
                     }
+                },
+                {
+                  name: 'getProductName',
+                  description: 'Recupère le productName sur base d\'un productId',
+                  parameters: {
+                    type: 'object',
+                    properties: {
+                      productId: {
+                        type: 'number',
+                        description: 'L\'id su produit qu\'on veut recupérer.'
+                      }
+                    },
+                    required: ['productId']
+                  }
+                },
+              {
+                name: 'getAvailableHotelByCountry',
+                description: 'Recupère les hotel disponible dans un pays',
+                parameters: {
+                  type: 'object',
+                  properties: {
+                    country: {
+                      type: 'string',
+                      description: 'Le nom du pays pour lequel on veut retrouver les hotel disponible'
+                    }
+                  },
+                  required: ['country']
                 }
+              },
+              {
+                name: 'getAvailableRoomByHotel',
+                description: 'Recupère les chambres disponible dans un hotel',
+                parameters: {
+                  type: 'object',
+                  properties: {
+                    hotelNameOrCity: {
+                      type: 'string',
+                      description: 'Le nom de l\'hotel pour lequel on veut retrouver les chambres disponible'
+                    }
+                  },
+                  required: ['hotelNameOrCity']
+                }
+              },
+              {
+                name: 'bookHotelRoom',
+                description: 'Valide la réservation d\'un hotel',
+                parameters: {
+                  type: 'object',
+                  properties: {
+                    hotelId: {
+                      type: 'number',
+                      description: 'L\'id de l\'hotel ou on reserve'
+                    },
+                    room: {
+                      type: 'number',
+                      description: 'Le numero de chambre de l\'hotel ou on reserve'
+                    }
+                  },
+                  required: ['hotelId','room']
+                }
+              },
             ]
         }
     ];
@@ -70,7 +130,11 @@ export class Atelier4FunctionCallingComponent {
      * et notre code exécutable.
      */
     private availableFunctions: { [key: string]: Function } = {
-        checkInventory: this.checkInventory.bind(this)
+        checkInventory: this.checkInventory.bind(this),
+        getProductName: this.getProductName.bind(this),
+        getAvailableHotelByCountry: this.getAvailableHotelByCountry.bind(this),
+        getAvailableRoomByHotel: this.getAvailableRoomByHotel.bind(this),
+        bookHotelRoom: this.bookHotelRoom.bind(this),
     };
 
     /**
@@ -88,6 +152,45 @@ export class Atelier4FunctionCallingComponent {
         const response = { productName, stock };
         this.log('function-response', 'Réponse de la fonction locale.', response);
         return response;
+    }
+
+    private getProductName(productId: number): object {
+      this.log('function-call', `Exécution de getProductName avec l' id: ${productId}`);
+      this.log('function-response', 'Réponse de la fonction locale.', 'Bass Fender');
+      return { productName: 'Bass Fender'};
+    }
+
+    private getAvailableHotelByCountry(country: string): object {
+      this.log('function-call', `Exécution de getAvailableHotelByCountry avec le pays: ${country}`);
+      const response = {
+        results: [
+          { hotelName: 'Ibis Hotel', city: 'Liege'},
+          { hotelName: 'L hotel d\'arlon', city: 'Arlon'},
+          { hotelName: 'L hotel de bx', city: 'Bruxelle'},
+      ]
+    }
+      this.log('function-response', 'Réponse de la fonction locale.', response);
+      return response;
+    }
+
+    private getAvailableRoomByHotel(hotelNameOrCity: string): object {
+      this.log('function-call', `Exécution de getAvailableRoomByHotel avec l\'hotel: ${hotelNameOrCity}`);
+      const response = {
+        results : [
+          { room: 1, size: '2 personnes', hotelId: 42},
+          { room: 2, size: '3 personnes', hotelId: 42},
+          { room: 3, size: '4 personnes', hotelId: 42},
+        ]
+      };
+      this.log('function-response', 'Réponse de la fonction locale.', response);
+      return response;
+    }
+
+    private bookHotelRoom(hotelId: number, room: number): object {
+      this.log('function-call', `Exécution de bookHotelRoom avec l\'hotel: ${hotelId} room : ${room}`);
+      const response = { response: 'Réservation validée pour l\'hotel ibis'};
+      this.log('function-response', 'Réponse de la fonction locale.', response);
+      return response;
     }
 
     private log(type: SystemLog['type'], message: string, data?: any) {

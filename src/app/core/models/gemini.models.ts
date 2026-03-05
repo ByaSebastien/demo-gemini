@@ -140,6 +140,7 @@ export interface GenerateContentRequest {
     safetySettings: SafetySetting[];
     generationConfig: GenerationConfig;
     tools?: Tool[];
+    systemInstruction?: Content;
 }
 
 /**
